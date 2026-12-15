@@ -22,6 +22,7 @@ import { BookingProblem } from '@/components/site/BookingProblem'
 import { BookingSubmitButton } from '@/components/site/BookingSubmitButton'
 import { FieldError } from '@/components/site/FieldError'
 import { Notice } from '@/components/site/Notice'
+import { formatPrice } from '@/lib/format'
 import { SlotPicker, type SlotChoice } from '@/components/site/SlotPicker'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -88,12 +89,8 @@ function RepairChoice({ repairs }: { repairs: BookingFormProps['repairs'] }) {
         Repairs <span className="font-normal text-ink-soft">(optional)</span>
       </legend>
       {repairs.map((repair) => {
-        // To show each repair's price too, replace the line under this comment with this line:
-        //   const label = repair.name + ', ' + formatPrice(repair.price)
-        // and add this line at the top of the file, under the other import lines:
-        //   import { formatPrice } from '@/lib/format'
-        // It reads each repair's own price, from the same record as the price list: nothing is copied.
-        const label = repair.name
+        // Use the same price as the clinic list so editors only need to update it once.
+        const label = repair.name + ', ' + formatPrice(repair.price)
         return (
           <label key={repair.id} className="flex min-h-11 items-center gap-3">
             <input type="checkbox" name="repairs" value={repair.id} defaultChecked={sent.repairs?.includes(String(repair.id))} className="size-5 accent-ink" />
